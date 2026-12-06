@@ -17,4 +17,12 @@ func SetupSessionRoutes(router *gin.Engine) {
 	coe.POST("/sessions/:id/papers", handlers.AddPaper)
 	coe.POST("/sessions/:id/generate-tickets", handlers.GenerateTickets)
 	coe.POST("/sessions/:id/release-tickets", handlers.ReleaseTickets)
+
+	student := router.Group("/api/student")
+
+	student.Use(middleware.AuthMiddleware())
+	student.Use(middleware.RequireRole("student"))
+
+	student.GET("/tickets/mine", handlers.GetMyTickets)
+	student.GET("/tickets/:id", handlers.GetMyTicketDetails)
 }

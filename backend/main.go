@@ -1,12 +1,14 @@
+
 package main
 
 import (
 	"net/http"
 
 	"coe-hall-ticket/config"
+	"coe-hall-ticket/middleware"
 	"coe-hall-ticket/routes"
 
-	"coe-hall-ticket/middleware"
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
@@ -15,6 +17,26 @@ func main() {
 	config.LoadJWTSecret()
 
 	router := gin.Default()
+
+	// CORS configuration
+	router.Use(cors.New(cors.Config{
+		AllowOrigins: []string{
+			"http://localhost:5173",
+		},
+		AllowMethods: []string{
+			"GET",
+			"POST",
+			"PUT",
+			"DELETE",
+			"OPTIONS",
+		},
+		AllowHeaders: []string{
+			"Origin",
+			"Content-Type",
+			"Authorization",
+		},
+		AllowCredentials: true,
+	}))
 
 	// Authentication routes
 	routes.SetupAuthRoutes(router)
