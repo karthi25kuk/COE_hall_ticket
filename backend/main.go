@@ -1,11 +1,9 @@
-
 package main
 
 import (
 	"net/http"
 
 	"coe-hall-ticket/config"
-	"coe-hall-ticket/middleware"
 	"coe-hall-ticket/routes"
 
 	"github.com/gin-contrib/cors"
@@ -48,19 +46,6 @@ func main() {
 			"message": "CoE Hall Ticket Portal API is running!",
 		})
 	})
-
-	router.GET(
-		"/api/test/protected",
-		middleware.AuthMiddleware(),
-		middleware.RequireRole("coe_admin"),
-		func(c *gin.Context) {
-			c.JSON(http.StatusOK, gin.H{
-				"message": "Admin access granted",
-				"user_id": c.GetInt("user_id"),
-				"role":    c.GetString("role"),
-			})
-		},
-	)
 
 	router.Run(":8080")
 }
